@@ -1,13 +1,18 @@
 # MLBBEXT
 
-Android native project using JNI and Android NDK build files. Tracked sources include ImGui rendering backends, Android drawing and touch helpers, Vulkan support, and memory utilities. The repository also contains generated ARM64 build outputs.
+## Overview
 
-## Repository layout
+Android native C++ project using JNI and Android NDK build metadata. The tracked sources combine Android UI/rendering components, input helpers, math types, and application-specific native code. Generated ARM64 build outputs are also committed.
 
-- `jni/src/` contains native implementation files.
-- `jni/include/` contains headers and platform support code.
-- `jni/Android.mk` and `jni/Application.mk` contain NDK build metadata.
-- `compile.sh` is a project build script.
-- `obj/local/arm64-v8a/` contains tracked build outputs.
+## Architecture
 
-The repository does not document its application purpose, verified prerequisites, or supported application versions.
+- `jni/src/main.cpp` is the main native source and connects the project’s platform, UI, math, and application components.
+- `jni/src/` contains native implementation files, including Android drawing/touch and ImGui backends.
+- `jni/include/` contains Android platform, rendering, math, and support headers.
+- `jni/Android.mk` defines the `rsa` module and selects OpenGL rendering by default; Vulkan support is also present.
+- `jni/Application.mk` and `compile.sh` provide build metadata and a project script.
+- `obj/local/arm64-v8a/` contains tracked ARM64 build outputs.
+
+## Compatibility
+
+The repository does not document its application purpose, verified NDK version, supported device matrix, or compatible application versions. Treat generated objects as build artifacts, not proof of current source compatibility.
