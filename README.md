@@ -4,12 +4,13 @@
 
 Android native C++ project using JNI and Android NDK build metadata. The tracked sources combine Android UI/rendering components, input helpers, math types, and application-specific native code. Generated ARM64 build outputs are also committed.
 
-## Architecture
+## Native components
 
-- `jni/src/main.cpp` is the main native source and connects the project’s platform, UI, math, and application components.
-- `jni/src/` contains native implementation files, including Android drawing/touch and ImGui backends.
+- `jni/src/main.cpp` connects application logic with platform, UI, math, and rendering components.
+- `jni/src/` contains Android drawing/touch code and ImGui backend implementations.
 - `jni/include/` contains Android platform, rendering, math, and support headers.
-- `jni/Android.mk` defines the `rsa` module and selects OpenGL rendering by default; Vulkan support is also present.
+- Rendering support includes Android OpenGL and Vulkan components; `jni/Android.mk` selects OpenGL by default.
+- `jni/Android.mk` defines the `rsa` module and compiles as C++17.
 - `jni/Application.mk` and `compile.sh` provide build metadata and a project script.
 - `obj/local/arm64-v8a/` contains tracked ARM64 build outputs.
 
